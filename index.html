@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover the Atelier trench in three considered shades. A responsive, interactive fashion storefront demonstration.">
+  <title>ATELIER NO. 7 — The Everyday Trench</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#featured">Skip to product</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#featured" aria-label="Atelier No. 7 home">ATELIER<span>NO. 7</span></a>
+      <nav aria-label="Main navigation"><a href="#featured">Featured</a><a href="#recommendations">The edit</a></nav>
+      <button class="bag-button" id="bag-button" aria-label="Open shopping bag, 0 items" aria-haspopup="dialog">
+        <span class="bag-icon" aria-hidden="true"></span><span>Bag</span><span class="count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="breadcrumb"><a href="#featured">Collection</a><span aria-hidden="true">/</span><span>Outerwear</span></div>
+    <section class="featured" id="featured" aria-labelledby="product-title">
+      <div class="gallery">
+        <div class="main-photo">
+          <img id="product-image" src="assets/trench-sand.webp" alt="Model wearing the Everyday Trench in Sand" width="512" height="580" fetchpriority="high">
+          <span class="photo-caption" id="photo-caption">SAND / 01</span>
+        </div>
+        <div class="thumbnails" aria-label="Product colour previews">
+          <button type="button" class="thumbnail selected" data-colour="sand" aria-label="View Sand trench" aria-pressed="true"><img src="assets/trench-sand.webp" alt="" width="84" height="84"></button>
+          <button type="button" class="thumbnail" data-colour="charcoal" aria-label="View Charcoal trench" aria-pressed="false"><img src="assets/trench-charcoal.webp" alt="" width="84" height="84"></button>
+          <button type="button" class="thumbnail" data-colour="olive" aria-label="View Olive trench" aria-pressed="false"><img src="assets/trench-olive.webp" alt="" width="84" height="84"></button>
+        </div>
+      </div>
+      <div class="product">
+        <p class="eyebrow">THE SEASONLESS EDIT</p>
+        <h1 id="product-title">The Everyday<br>Trench</h1>
+        <p class="price">₹7,490</p>
+        <p class="description">An architectural silhouette with an easy, relaxed fit. A belted, double-breasted layer designed to move effortlessly through the seasons.</p>
+        <form id="product-form">
+          <fieldset class="colour-field">
+            <legend>Colour <span id="colour-label">— Sand</span></legend>
+            <div class="swatches">
+              <label class="swatch"><input type="radio" name="colour" value="sand" checked><span class="swatch-chip sand" aria-hidden="true"></span><span class="sr-only">Sand</span></label>
+              <label class="swatch"><input type="radio" name="colour" value="charcoal"><span class="swatch-chip charcoal" aria-hidden="true"></span><span class="sr-only">Charcoal</span></label>
+              <label class="swatch"><input type="radio" name="colour" value="olive"><span class="swatch-chip olive" aria-hidden="true"></span><span class="sr-only">Olive</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="size-field">
+            <legend>Size <span id="size-label">— Select a size</span></legend>
+            <div class="sizes" id="sizes"></div>
+            <p class="stock" id="stock-status" role="status" aria-live="polite">Choose a size to check availability.</p>
+          </fieldset>
+          <button id="add-to-cart" class="add-button" type="submit" disabled>Add to cart <span aria-hidden="true">+</span></button>
+          <p id="cart-feedback" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+        <details class="details"><summary>Product details</summary><p>Relaxed fit, removable belt and double-breasted front. Mid-length design with two functional pockets.</p></details>
+        <details class="details"><summary>Care &amp; fit</summary><p>Designed for layering. Use the availability labels above to select your preferred colour and size. Follow the care label for cleaning.</p></details>
+      </div>
+    </section>
+    <section class="recommendations" id="recommendations" aria-labelledby="recommendation-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">STYLE THE LOOK</p><h2 id="recommendation-title">You may also like</h2></div>
+        <div class="carousel-controls" aria-label="Browse product recommendations">
+          <button type="button" id="previous" aria-label="Previous products" disabled>←</button><button type="button" id="next" aria-label="Next products">→</button>
+        </div>
+      </div>
+      <div class="recommendation-track" id="recommendation-track" tabindex="0" aria-label="Recommended product cards">
+        <article class="card"><img src="assets/tote.webp" alt="Structured dark brown leather tote" width="512" height="443" loading="lazy"><div class="card-info"><h3>The Studio Tote</h3><p>₹4,290</p></div><p class="card-colour">Espresso</p></article>
+        <article class="card"><img src="assets/knit.webp" alt="Cream ribbed knit sweater" width="512" height="443" loading="lazy"><div class="card-info"><h3>The Soft Rib Knit</h3><p>₹2,890</p></div><p class="card-colour">Ivory</p></article>
+        <article class="card"><img src="assets/boots.webp" alt="Pair of black leather ankle boots" width="512" height="443" loading="lazy"><div class="card-info"><h3>The Essential Boot</h3><p>₹5,490</p></div><p class="card-colour">Black</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span class="footer-brand">ATELIER NO. 7</span><p>Fictional storefront concept · No real orders are processed.</p><a href="#featured">Back to product ↑</a></footer>
+  <dialog id="bag-dialog" aria-labelledby="bag-title">
+    <div class="dialog-head"><h2 id="bag-title">Your bag</h2><button id="close-bag" type="button" aria-label="Close shopping bag">×</button></div>
+    <div id="bag-items"></div>
+    <div class="bag-total"><span>Subtotal</span><strong id="bag-total">₹0</strong></div>
+    <p class="bag-note">Demo only. No payment or order is collected.</p><button id="continue-shopping" class="add-button" type="button">Continue shopping</button>
+  </dialog>
+</body>
+</html>
